@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+/out/
+.claude/settings.local.json
+.claude/worktrees/
+# Names that must not become public; test_repository.py reads it if it is there
+/tests/private-names.txt

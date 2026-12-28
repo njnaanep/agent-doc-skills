@@ -1,0 +1,35 @@
+name: CI
+
+# The steps are in scripts/check.mjs: change a check there, not here. The runners bring Node,
+# Python and a Chromium browser.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The ruleset of main requires these checks by name, such as "check (windows-latest)". Change it
+  # together with the job's name or the list of systems.
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to a commit SHA; the comment records the release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checks
+        run: node scripts/check.mjs

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[App name] Guide</title>
+<!--STYLE-->
+<!--
+  Copy this file next to the capture's PNGs and fill it in. build_pdf.py replaces the STYLE
+  comment with assets/base-style.css and inlines every relative <img src>.
+
+  Blocks: header (.eyebrow, h1, .lede, .who) · section (h2 with .tag and .where; .pb starts a page)
+  · ol of steps (li > .n number + div with .path or .click, then .desc) · figure.fig with
+  figcaption · .split / .split.narrow (steps beside a figure) · .pair / .pair.even (two figures)
+  · .note (callout) · table.obj-table · .kbd · .badge-key (the marker colour, inline in prose).
+  Step numbers run on through the whole guide and match the markers in the screenshots.
+-->
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">[Company] · Quick guide</div>
+  <h1>[App name]</h1>
+  <p class="lede">[What the app is for and what this guide covers, in two or three sentences.] The <span class="badge-key">1</span> numbered markers on each screenshot match the step numbers.</p>
+  <div class="who">
+    <div><b>Users</b>[What a user can do, and who grants the access.]</div>
+    <div><b>Managers</b>[What a manager can do in addition.]</div>
+  </div>
+</header>
+
+<section>
+  <h2><span class="tag">A</span> [Open the app] <span class="where">[where on screen]</span></h2>
+  <div class="split narrow"><ol>
+    <li><span class="n">1</span><div>
+      <span class="path">[Home screen] → [App]</span>
+      <div class="desc">[What opens, and what to do if it is missing.]</div></div></li>
+    <li><span class="n">2</span><div>
+      <span class="click">[Click this]</span> [to do that]
+      <div class="desc">[What happens, in the reader's words.]</div></div></li>
+  </ol>
+  <figure class="fig" style="margin-top:0"><img src="open_app.png" style="width:52%"><figcaption>[Caption.]</figcaption></figure></div>
+  <figure class="fig"><img src="list.png"><figcaption>[Caption for a full-width shot.]</figcaption></figure>
+</section>
+
+<section>
+  <h2><span class="tag">B</span> [Next task]</h2>
+  <ol>
+    <li><span class="n">3</span><div>
+      <span class="click">[Click this]</span>
+      <div class="desc">[Description.]</div></div></li>
+  </ol>
+  <div class="note">
+    <h3>[Good to know]</h3>
+    <ul>
+      <li>[A rule or a caveat the reader needs.]</li>
+    </ul>
+  </div>
+</section>
+
+<footer>[App name] · Click-path guide · For internal distribution</footer>
+
+</body>
+</html>

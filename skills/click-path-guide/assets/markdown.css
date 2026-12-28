@@ -1,0 +1,149 @@
+/* US Letter at 0.75in margins (set by build_md.py) gives a 7in column, which also fits inside
+   A4's printable width. */
+:root { --ink:#1a1a1a; --muted:#5a6069; --rule:#d7dade; --panel:#f6f7f8; --accent:#2f5f8f; }
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+h1 { font-size: 19pt; letter-spacing: -0.01em; margin: 0 0 .5rem; }
+h1 + p em { color: var(--muted); }
+h2 { font-size: 13.5pt; margin: 1.6rem 0 .4rem; padding-bottom: .2rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 11.5pt; margin: 1.1rem 0 .3rem; }
+h1, h2, h3, h4 { page-break-after: avoid; font-weight: 600; }
+
+p, ul, ol, table, pre, blockquote { margin: .5rem 0; }
+strong { font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.4rem 0; }
+
+/* Consolas first, and never "Cascadia Mono" ahead of it: where Cascadia is installed Edge picks
+   it, and headless printToPDF then emits the code spans with no glyphs. Every code span prints
+   blank while the prose around it is fine, and nothing errors. */
+code, pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+}
+/* Wrap long lines, never clip them. */
+pre {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    padding: .5rem .6rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    page-break-inside: avoid;
+}
+pre code { font-size: inherit; }
+p code, li code, td code, th code {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0 .22em;
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+th, td { border: 1px solid var(--rule); padding: .3rem .45rem; text-align: left; vertical-align: top; }
+th { background: var(--panel); font-weight: 600; }
+tr { page-break-inside: avoid; }
+
+blockquote {
+    margin-left: 0;
+    padding: .45rem .7rem;
+    background: #fdf8ec;
+    border-left: 3px solid #855c01;
+    page-break-inside: avoid;
+}
+blockquote p { margin: 0; }
+
+ul, ol { padding-left: 1.35rem; }
+li { margin: .16rem 0; }
+
+/* "- [ ]" items. markdown-it has no task lists, so the box is drawn, not a glyph: no font
+   dependency, and it prints crisply. */
+li.task { list-style: none; margin-left: -1rem; }
+li.task::before {
+    content: "";
+    display: inline-block;
+    width: .66em;
+    height: .66em;
+    border: 1px solid #767b82;
+    border-radius: 1px;
+    margin-right: .5em;
+    vertical-align: baseline;
+}
+
+/* A screenshot broken across a page foot is unreadable, so figures never break; and
+   page-break-after keeps the paragraph that explains a figure on the figure's page. */
+figure { margin: .8rem 0 1rem; text-align: center; page-break-inside: avoid; page-break-after: avoid; }
+figcaption {
+    margin-top: .35rem;
+    font-size: 8.5pt;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+}
+/* Captures are 2x, so without a cap they print at twice life size and run off the column; the
+   height cap keeps a tall form capture on one page with its caption. */
+figure > img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 8.4in;
+    width: auto;
+    height: auto;
+    border: 1px solid #c9ced4;
+    border-radius: 3px;
+}
+
+/* A callout legend reads as a numbered key, not a table of prose. */
+ol.legend { padding-left: 1.6rem; }
+ol.legend li { margin: .2rem 0; }
+ol.legend strong { font-weight: 600; }
+
+/* Outlined callouts drawn over a screenshot, for raw HTML in the markdown:
+   <span class="shotwrap" style="width:WIDTHpx"><span class="shotimg"><img src="…">
+   <span class="cbox" style="left:X%;top:Y%;width:W%;height:H%"></span>
+   <b class="cal s-left" style="left:X%;top:Y%">1</b></span></span>
+   Each crop renders at its own CSS width, capped to the column, so it prints near life size.
+   The padding is the badge's margin: a badge on the left edge of a full-width shot would
+   otherwise be clipped. White on #2f5f8f is 6.6:1, and the ring keeps it legible on dark shots. */
+.shotwrap { position: relative; display: inline-block; line-height: 0; max-width: 100%; padding: 1.15em; }
+.shotimg { position: relative; display: block; line-height: 0; }
+.shotimg img { display: block; width: 100%; height: auto; border: 1px solid #c9ced4; border-radius: 3px; }
+.shotimg .cbox {
+    position: absolute;
+    border: 2px solid #2f5f8f;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.75);
+    pointer-events: none;
+}
+.shotimg .cal {
+    position: absolute;
+    box-sizing: border-box;
+    min-width: 1.55em;
+    height: 1.55em;
+    padding: 0 .3em;
+    border-radius: 1em;
+    background: #2f5f8f;
+    color: #fff;
+    font: 600 .74em/1.55em "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+    box-shadow: 0 0 0 1.5px rgba(255,255,255,.9);
+}
+/* Which way the badge hangs off its box: wide, short targets take it on an end; small ones
+   above or below. */
+.cal.s-left   { transform: translate(-108%, -50%); }
+.cal.s-right  { transform: translate(8%, -50%); }
+.cal.s-top    { transform: translate(-50%, -112%); }
+.cal.s-bottom { transform: translate(-50%, 12%); }

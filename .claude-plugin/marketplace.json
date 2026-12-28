@@ -1,0 +1,12 @@
+{
+  "name": "agent-doc-skills",
+  "description": "Agent skills that write documents about an application, whatever it is built with.",
+  "owner": { "name": "Nathan Naanep" },
+  "plugins": [
+    {
+      "name": "doc-skills",
+      "source": "./",
+      "description": "Click-path guides with screenshots, and pull request summaries for readers who do not read code."
+    }
+  ]
+}

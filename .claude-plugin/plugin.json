@@ -1,0 +1,8 @@
+{
+  "name": "doc-skills",
+  "version": "0.1.5",
+  "description": "Skills that write documents about an application, whatever it is built with: click-path guides with screenshots, and pull request summaries for readers who do not read code.",
+  "author": { "name": "Nathan Naanep" },
+  "repository": "https://github.com/njnaanep/agent-doc-skills",
+  "license": "MIT"
+}

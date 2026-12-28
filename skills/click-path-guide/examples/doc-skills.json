@@ -1,0 +1,20 @@
+{
+  "product": "Stockroom",
+  "areas": ["Parts", "Orders", "Reports"],
+  "guide": {
+    "baseUrl": "http://localhost:8080",
+    "signIn": {
+      "path": "/login",
+      "user": "#username",
+      "password": "#password",
+      "submit": "button[type=submit]",
+      "done": "nav",
+      "requests": ["POST /api/login"]
+    },
+    "testCopyProof": { "path": "/login", "text": "Test system" },
+    "allowRequests": ["POST /api/session/refresh", "POST /api/*/search"],
+    "refuseRequests": ["GET /logout"],
+    "hide": ["#test-banner"],
+    "paper": "a4"
+  }
+}

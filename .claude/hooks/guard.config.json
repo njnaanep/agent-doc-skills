@@ -1,0 +1,36 @@
+{
+  "trunk": "main",
+  "refusedPushTargets": [
+    "main",
+    "master"
+  ],
+  "protectedPaths": [
+    {
+      "glob": "**/.env",
+      "why": "secrets file"
+    },
+    {
+      "glob": "**/.env.*",
+      "why": "secrets file",
+      "except": "\\.example$"
+    },
+    {
+      "glob": "skills/*/assets/vendor/**",
+      "why": "a bundled library; replace the whole file and update LICENSES.md"
+    },
+    {
+      "glob": "**/.git",
+      "why": "git metadata; use git commands instead"
+    },
+    {
+      "glob": "**/.git/**",
+      "why": "git metadata; use git commands instead"
+    }
+  ],
+  "protectMigrations": false,
+  "agentWriteLists": {},
+  "readOnlyAgents": [
+    "code-reviewer"
+  ],
+  "claudeMdLineLimit": 200
+}
